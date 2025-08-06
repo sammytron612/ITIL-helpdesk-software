@@ -192,7 +192,7 @@
                             </td>
                             @if(in_array('status',$storedColumns))
                                 <td class="px-6 py-4 whitespace-nowrap">
-                                    <x-status :status="$incident->statuses->name" assigned="">
+                                    <x-status :status="$incident->statuses?->name" assigned="">
                                         {{$incident->statuses->name ?? ''}}
                                     </x-status>
                                 </td>

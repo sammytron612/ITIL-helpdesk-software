@@ -17,14 +17,14 @@ class UpdateTicket
     public function assign_self($incident)
     {
 
-        $incident->status = 4;
+        $incident->status = 2;
         $incident->assigned_to = Auth::id();
         $incident->agent_group = NULL;
         $incident->save();
 
 
         $history = ['incident_id' => $incident->id,
-                    'status' => 4,
+                    'status' => 2,
                     'user_id' => Auth::id(),
                     'assigned_to' => Auth::id()
         ];
@@ -42,13 +42,13 @@ class UpdateTicket
     public function assign_to($incident, $user_id)
     {
 
-        $incident->status = 4;
+        $incident->status = 2;
         $incident->assigned_to = $user_id;
         $incident->agent_group = NULL;
         $incident->save();
 
         $history = ['incident_id' => $incident->id,
-                'status' => 4,
+                'status' => 2,
                 'user_id' => Auth::id(),
                 'assigned_to' => $user_id
         ];
@@ -71,7 +71,7 @@ class UpdateTicket
         $incident->save();
 
         $history = ['incident_id' => $incident->id,
-                'status' => 4,
+                'status' => 2,
                 'user_id' => Auth::id(),
                 'assigned_group' => $group_id
         ];

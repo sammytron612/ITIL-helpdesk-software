@@ -25,6 +25,24 @@ class TicketController extends Controller implements optionalFields
 
     public function __construct()
     {
+        /*
+      $array[0] = ['field'  => 'location',
+                'active' =>true,
+                'mandatory' => true
+
+    ];
+    $array[1] = ['field'  => 'department',
+                'active' =>true,
+                'mandatory' => true
+
+    ];
+    $array[2] = ['field'  => 'subcategory',
+                'active' =>true,
+                'mandatory' => true
+
+];
+        echo json_encode($array);
+        die(); */
 
         $this->settings = Settings::where('type','fields')->first();
 
@@ -40,6 +58,7 @@ class TicketController extends Controller implements optionalFields
         if($this->isToBeShown('location')) { $sites = Sites::all(); }
         if($this->isToBeShown('department')) { $departments = department::all(); }
         $subCategory = $this->isToBeShown('subcategory');
+        //dd($this->isToBeShown('subcategory'));
 
         $deptMandatory = $this->isMandatory('department');
         $locMandatory = $this->isMandatory('location');
@@ -183,10 +202,12 @@ class TicketController extends Controller implements optionalFields
     public function isToBeShown($choice)
     {
 
+        //return true;
         $optional = $this->settings->json;
 
        foreach($optional as $field)
        {
+
          if($field['field'] == $choice)
          {
             //dd($field);
@@ -194,14 +215,7 @@ class TicketController extends Controller implements optionalFields
 
          }
 
-       }
-
-
-        //$key = array_search($field, array_column($optional,$field));
-
-        //$key = array_search('location', array_column($optional,'field'));
-
-        //dd($key);
+        }
 
 
     }
@@ -209,6 +223,7 @@ class TicketController extends Controller implements optionalFields
     public function isMandatory($field)
     {
 
+        return true;
         $settings = $this->settings->json;
 
         $key = 0;

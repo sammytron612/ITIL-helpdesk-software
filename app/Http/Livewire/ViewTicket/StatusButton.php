@@ -37,6 +37,7 @@ class StatusButton extends Component
 
     public function updatedchosenAction()
     {
+
         $ticket = new UpdateTicket;
 
         if($this->chosenAction == 1) /* Assign to self */
@@ -47,12 +48,12 @@ class StatusButton extends Component
             $this->dispatchBrowserEvent('update-success');
             $this->chosenAction = 0;
 
-        } elseif ($this->chosenAction == 2) {  /* assign to */
+        } elseif ($this->chosenAction == 5) {  /* assign to */
 
             $this->emitTo('view-ticket.modal','openModal');
 
         }
-        elseif ($this->chosenAction == 3) {  /* resolve */
+        elseif ($this->chosenAction == 2) {  /* resolve */
 
             $ticket->resolve($this->incident);
             $this->dispatchBrowserEvent('update-success');
@@ -61,10 +62,12 @@ class StatusButton extends Component
         else
         {  //everything else //
 
+
             $temp = status_action::find($this->chosenAction);
             $ticket->updateIncident($this->incident, $temp->status->id);
             $this->emit('updateAssigned',Auth::user()->name);
             $this->dispatchBrowserEvent('update-success');
+
             $this->chosenAction = 0;
 
         }

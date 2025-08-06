@@ -1,7 +1,9 @@
 <div x-data="{open: @entangle('show')}">
+    @php @endphp
     <div wire:loading>
         <div class="justify-center w-8 h-8 mt-4 ml-16 border-b-2 border-blue-900 rounded-full animate-spin"></div>
     </div>
+
     <div wire:loading.remove x-show="open">
         <label for="sub-category" class="block mb-2 text-sm font-bold text-gray-900 dark:text-gray-400">Select a sub
             category @if($mandatory) <span class="ml-1 text-sm text-red-500">*</span> @endif
