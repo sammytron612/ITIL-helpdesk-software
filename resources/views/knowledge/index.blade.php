@@ -93,12 +93,11 @@ function showAll() {
 
             async allArticles(page) {
                 if(!page){
-                    url = "http://localhost:9000/api/all"}
+                    url = "http://knowledge-api.test/api/all"}
                 else{
                     url = page}
 
                     try {
-                        console.log(url)
                         this.loading = true
                         const response = await axios.get(url)
                         console.log(response.data.articles)

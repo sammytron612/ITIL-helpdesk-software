@@ -88,7 +88,7 @@ class KBController extends Controller
      */
     public function show($id)
     {
-        $article = Http::withToken('testtoken')->get("http://localhost:9000/api/show/" . $id);
+        $article = Http::withToken('testtoken')->get("http://knowledge-api.test/api/show/" . $id);
 
 
         if($article->successful())
@@ -119,7 +119,7 @@ class KBController extends Controller
      */
     public function edit($id)
     {
-        $article = Http::withToken('testtoken')->get("http://localhost:9000/api/show/" . $id);
+        $article = Http::withToken('testtoken')->get("http://knowledge-api.test/api/show/" . $id);
 
         if($article->successful())
         {
@@ -193,7 +193,7 @@ class KBController extends Controller
 
     private function getSections()
     {
-        $sections = Http::withToken('testtoken')->get("http://localhost:9000/api/section");
+        $sections = Http::withToken('testtoken')->get("http://knowledge-api.test/api/section");
         $sections = json_decode($sections->body(), true);
 
         return $sections;

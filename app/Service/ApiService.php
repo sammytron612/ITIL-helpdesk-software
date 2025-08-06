@@ -22,7 +22,7 @@ class ApiService
 
         if($formFields['status'] == 'Publish') {$formFields['status'] = 'Published';}
 
-        $response = Http::withToken('testtoken')->post("http://localhost:9000/api/create/",
+        $response = Http::withToken('testtoken')->post("http://knowledge-api.test/api/create/",
                         ['title' => $formFields['title'],
                         'solution' => $formFields['solution'],
                         'tags' => $formFields['tags'],
@@ -49,7 +49,7 @@ class ApiService
 
         if($formFields['status'] == 'Publish') {$formFields['status'] = 'Published';}
 
-        $response = Http::withToken('testtoken')->post("http://localhost:9000/api/update/",
+        $response = Http::withToken('testtoken')->post("http://knowledge-api.test/api/update/",
                         ['id' => $id,
                         'title' => $formFields['title'],
                         'solution' => $formFields['solution'],

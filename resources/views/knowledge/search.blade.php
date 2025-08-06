@@ -6,7 +6,7 @@
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3">
                     <x-svg.magnify />
                 </span>
-                <input x-on:keydown.debounce="search()" type="search" name="query" x-model="query"
+                <input x-on:keydown.debounce.500ms="search()" type="search" name="query" x-model="query"
                     class="w-full py-2 pl-10 pr-4 bg-white border rounded-full placeholder:font-italitc border-slate-300 focus:outline-none"
                     placeholder="Search KB Articles" type="search" />
             </label>
@@ -69,18 +69,18 @@
 
             async search(page) {
                 if(!page){
-                    url = "http://localhost:9000/api/search/" + this.query}
+                    url = "http://knowledge-api.test/api/search/" + this.query}
                 else{
                     url = page
                 }
                 if(this.query.length > 3)
                 {
                     try {
-                        console.log(url)
+
                         this.loading = true
                         const response = await axios.get(url)
                         this.articles = []
-                        console.log(response)
+                        console.log(response.data.data)
                         response.data.data.forEach(result => {
                             var temp = {}
                             temp.id = result.id
